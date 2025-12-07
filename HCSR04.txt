@@ -1,0 +1,33 @@
+#include <Wire.h> 
+#include <LiquidCrystal_I2C.h>
+const int trigPin = 6;  
+const int echoPin = 7; 
+LiquidCrystal_I2C lcd(0x27, 16, 2);   
+long duration; 
+int d;   
+const int khoangcach = 100; 
+
+void setup() {
+  Serial.begin(9600);
+  lcd.init();      
+  lcd.backlight(); 
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+}
+void loop() {
+  pinMode(trigPin, OUTPUT);
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  duration = pulseIn(echoPin, HIGH);
+  lcd.setCursor(0,0);
+  d = duration * 0.034 / 2;
+  if (d < khoangcach) {
+    lcd.print("   HELLO WORLD!   "); 
+  } else {
+    lcd.print("     NO SIGNAL    "); 
+  }  
+  delay(100); 
+}
